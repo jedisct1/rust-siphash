@@ -10,6 +10,13 @@ readme = "README.md"
 version = "1.0.4"
 categories = ["algorithms", "cryptography"]
 edition = "2018"
+include = [
+    "/src/**/*.rs",
+    "/README.md",
+    "/COPYING",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+]
 
 [profile.release]
 lto = true
