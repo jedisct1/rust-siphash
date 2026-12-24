@@ -46,6 +46,9 @@ impl From<u128> for Hash128 {
 }
 
 impl From<Hash128> for u128 {
+    /// Convert into a `u128`.
+    ///
+    /// Returns the same value on all architectures, unlike [`Hash128::as_u128`].
     fn from(h: Hash128) -> u128 {
         (h.h1 as u128) | ((h.h2 as u128) << 64)
     }
@@ -641,7 +644,7 @@ impl Sip for Sip24Rounds {
 }
 
 impl Hash128 {
-    /// Convert into a 16-bytes vector
+    /// Convert into a 16-byte array in little-endian order.
     pub fn as_bytes(&self) -> [u8; 16] {
         let mut bytes = [0u8; 16];
         bytes[0..8].copy_from_slice(&self.h1.to_le_bytes());
@@ -649,7 +652,10 @@ impl Hash128 {
         bytes
     }
 
-    /// Convert into a `u128`
+    /// Convert into a `u128`.
+    ///
+    /// The returned value is endian-specific.
+    /// Use `u128::from(hash)` or [`Hash128::as_bytes`] for portable results.
     #[inline]
     pub fn as_u128(&self) -> u128 {
         let h1 = self.h1.to_le();
@@ -657,7 +663,10 @@ impl Hash128 {
         h1 as u128 | ((h2 as u128) << 64)
     }
 
-    /// Convert into `(u64, u64)`
+    /// Convert into `(u64, u64)`.
+    ///
+    /// The returned values are endian-specific.
+    /// Use `(hash.h1, hash.h2)` directly for portable results.
     #[inline]
     pub fn as_u64(&self) -> (u64, u64) {
         let h1 = self.h1.to_le();
